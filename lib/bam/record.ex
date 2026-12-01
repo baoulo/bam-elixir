@@ -213,8 +213,8 @@ defmodule BAM.Record do
     seq_bytes = div(fields.l_seq + 1, 2)
     qual_bytes = fields.l_seq
 
-    <<name::binary-size(name_bytes), cigar_bin::binary-size(cigar_bytes),
-      seq_raw::binary-size(seq_bytes), quality::binary-size(qual_bytes), aux::binary>> = body
+    <<name::binary-size(^name_bytes), cigar_bin::binary-size(^cigar_bytes),
+      seq_raw::binary-size(^seq_bytes), quality::binary-size(^qual_bytes), aux::binary>> = body
 
     with {:ok, qname} <- split_name(name),
          {:ok, cigar, cigar_raw} <- decode_cigar(cigar_bin),
@@ -251,7 +251,7 @@ defmodule BAM.Record do
     size = byte_size(name) - 1
 
     case name do
-      <<text::binary-size(size), 0>> ->
+      <<text::binary-size(^size), 0>> ->
         if :binary.match(text, <<0>>) == :nomatch do
           {:ok, text}
         else

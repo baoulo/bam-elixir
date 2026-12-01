@@ -68,6 +68,7 @@ defmodule BAM.MixProject do
   defp package do
     [
       licenses: ["MIT"],
+      maintainers: ["Thanos Vassilakis"],
       links: %{"GitHub" => "https://github.com/baoulo/bam"},
       files: ~w(lib mix.exs README.md CHANGELOG.md LICENSE)
     ]

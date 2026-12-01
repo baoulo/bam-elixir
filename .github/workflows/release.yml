@@ -1,0 +1,45 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: publish to hex.pm
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: erlef/setup-beam@v1
+        with:
+          elixir-version: "1.18"
+          otp-version: "27"
+
+      - name: Install Hex
+        run: mix local.hex --force
+
+      - name: Dependencies
+        run: mix deps.get
+
+      - name: Tag matches mix.exs
+        run: |
+          version="$(awk -F'\"' '/@version / { print $2; exit }' mix.exs)"
+          tag="${GITHUB_REF_NAME#v}"
+          if [ "$version" != "$tag" ]; then
+            echo "tag ${GITHUB_REF_NAME} does not match mix.exs version ${version}"
+            exit 1
+          fi
+
+      - name: Publish
+        env:
+          HEX_API_KEY: ${{ secrets.HEX_API_KEY }}
+        run: |
+          if [ -z "$HEX_API_KEY" ]; then
+            echo "repository secret HEX_API_KEY is not set"
+            exit 1
+          fi
+          mix hex.publish --yes

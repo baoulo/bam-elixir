@@ -80,7 +80,7 @@ defmodule BAM.Tag do
          name: name,
          type: decoded.type,
          value: decoded.value,
-         raw: Map.get(decoded, :raw)
+         raw: nil
        }}
     end
   end
@@ -188,32 +188,34 @@ defmodule BAM.Tag do
   end
 
   defp parse_value(?B, <<element, count::little-signed-32, rest::binary>>, limits) do
-    width = Map.get(@numeric_widths, element)
-
-    cond do
-      width == nil ->
+    case Map.fetch(@numeric_widths, element) do
+      :error ->
         {:error,
          BAM.Error.new(:corrupt, :bad_tag, "array tag has an unknown element type", %{
            format: :bam
          })}
 
-      count < 0 ->
-        {:error,
-         BAM.Error.new(:corrupt, :bad_tag, "array tag count is negative", %{format: :bam})}
+      {:ok, width} ->
+        cond do
+          count < 0 ->
+            {:error,
+             BAM.Error.new(:corrupt, :bad_tag, "array tag count is negative", %{format: :bam})}
 
-      count > limits.max_aux_array ->
-        {:error, limit("auxiliary array exceeds max_aux_array", %{count: count})}
+          count > limits.max_aux_array ->
+            {:error, limit("auxiliary array exceeds max_aux_array", %{count: count})}
 
-      byte_size(rest) < count * width ->
-        {:error, BAM.Error.new(:corrupt, :bad_tag, "array tag is truncated", %{format: :bam})}
+          byte_size(rest) < count * width ->
+            {:error, BAM.Error.new(:corrupt, :bad_tag, "array tag is truncated", %{format: :bam})}
 
-      true ->
-        bytes = count * width
-        payload = binary_part(rest, 0, bytes)
-        rest = binary_part(rest, bytes, byte_size(rest) - bytes)
-        raw = <<element, count::little-signed-32, payload::binary>>
+          true ->
+            bytes = count * width
+            payload = binary_part(rest, 0, bytes)
+            rest = binary_part(rest, bytes, byte_size(rest) - bytes)
+            raw = <<element, count::little-signed-32, payload::binary>>
 
-        {:ok, %{element_type: <<element>>, values: decode_array(element, payload, [])}, raw, rest}
+            {:ok, %{element_type: <<element>>, values: decode_array(element, payload, [])}, raw,
+             rest}
+        end
     end
   end
 
