@@ -2,6 +2,11 @@
 
 # BAM
 
+[![CI](https://github.com/baoulo/bam-elixir/actions/workflows/ci.yml/badge.svg)](https://github.com/baoulo/bam-elixir/actions/workflows/ci.yml)
+[![Hex.pm](https://img.shields.io/hexpm/v/bam.svg)](https://hex.pm/packages/bam)
+[![Hex Docs](https://img.shields.io/badge/hex-docs-lightgreen.svg)](https://hexdocs.pm/bam)
+[![License](https://img.shields.io/hexpm/l/bam.svg)](https://github.com/baoulo/bam-elixir/blob/main/LICENSE)
+
 <img width="800" height="447" alt="bam" src="https://github.com/user-attachments/assets/3402be87-3b05-4107-9ed6-e8d8a3b4cb2b" />
 
 Streaming SAM and BAM for Elixir. The library reads and writes BGZF-compressed BAM, including the header, alignment records, BAI and CSI indexes, and a SAM text bridge. Inflation and deflation go through OTP `:zlib`. There is no NIF and no HTSlib dependency.
@@ -18,10 +23,10 @@ People use these files after alignment and before variant calling, coverage summ
 
 ## Install
 
-The package is not published. In a Mix project that vendors this repository:
+Add `bam` to your Mix dependencies:
 
 ```elixir
-{:bam, path: "path/to/bam-elixir"}
+{:bam, "~> 0.1.0"}
 ```
 
 The application targets Elixir `~> 1.18`. Runtime dependencies: none.
