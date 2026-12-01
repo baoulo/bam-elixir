@@ -16,7 +16,7 @@ defmodule BAM.MixProject do
       package: package(),
       docs: docs(),
       name: "BAM",
-      source_url: "https://github.com/baoulo/bam",
+      source_url: "https://github.com/baoulo/bam-elixir",
       test_coverage: [summary: [threshold: 90]],
       dialyzer: [plt_add_apps: [:mix, :ex_unit]]
     ]
