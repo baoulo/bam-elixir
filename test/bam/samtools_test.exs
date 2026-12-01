@@ -10,17 +10,18 @@ defmodule BAM.SamtoolsTest do
   r3\t16\tchr2\t1\t30\t2M\t*\t0\t0\tGG\tII
   """
 
-  setup do
-    case System.find_executable("samtools") do
-      nil ->
-        {:skip, :samtools_not_installed}
+  @samtools System.find_executable("samtools")
 
-      samtools ->
-        dir = Path.join(System.tmp_dir!(), "bam-samtools-#{System.unique_integer([:positive])}")
-        File.mkdir_p!(dir)
-        on_exit(fn -> File.rm_rf(dir) end)
-        {:ok, samtools: samtools, dir: dir}
-    end
+  if is_nil(@samtools) do
+    IO.puts("samtools differential: not run")
+    @moduletag skip: "samtools not installed"
+  end
+
+  setup do
+    dir = Path.join(System.tmp_dir!(), "bam-samtools-#{System.unique_integer([:positive])}")
+    File.mkdir_p!(dir)
+    on_exit(fn -> File.rm_rf(dir) end)
+    {:ok, samtools: @samtools, dir: dir}
   end
 
   test "samtools view agrees with BAM.stream and BAM.read on interval edges", %{
