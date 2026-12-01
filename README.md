@@ -1,6 +1,8 @@
-<img width="800" height="447" alt="bam" src="https://github.com/user-attachments/assets/3402be87-3b05-4107-9ed6-e8d8a3b4cb2b" />
+
 
 # BAM
+
+<img width="800" height="447" alt="bam" src="https://github.com/user-attachments/assets/3402be87-3b05-4107-9ed6-e8d8a3b4cb2b" />
 
 Streaming SAM and BAM for Elixir. The library reads and writes BGZF-compressed BAM, including the header, alignment records, BAI and CSI indexes, and a SAM text bridge. Inflation and deflation go through OTP `:zlib`. There is no NIF and no HTSlib dependency.
 
