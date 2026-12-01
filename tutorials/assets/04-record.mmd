@@ -1,0 +1,6 @@
+flowchart LR
+  core[32-byte core] --> name[Read name]
+  name --> cigar[CIGAR words]
+  cigar --> seq[Packed sequence]
+  seq --> qual[Quality bytes]
+  qual --> aux[Tags]

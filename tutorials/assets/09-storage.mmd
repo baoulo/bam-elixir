@@ -1,0 +1,5 @@
+flowchart TB
+  reads[Aligned reads] --> bam[BAM and BGZF]
+  reads --> cram[CRAM]
+  bam --> seek[Seek without a reference]
+  cram --> smaller[Smaller when a reference is available]

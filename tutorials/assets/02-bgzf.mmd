@@ -1,0 +1,5 @@
+flowchart LR
+  file[File offset] --> member[BGZF member]
+  member --> extra[BC and BSIZE]
+  extra --> inflate[zlib inflate]
+  inflate --> plain[Uncompressed bytes]

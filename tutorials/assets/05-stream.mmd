@@ -1,0 +1,6 @@
+flowchart LR
+  open[BAM.open] --> stream[BAM.stream]
+  stream --> pull[First pull]
+  pull --> header[Header]
+  header --> record[One record]
+  record --> halt[Halt closes the source]

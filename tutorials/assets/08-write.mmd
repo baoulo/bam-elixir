@@ -1,0 +1,5 @@
+flowchart LR
+  sam[SAM text] --> parse[BAM.SAM.parse]
+  parse --> write[BAM.write]
+  write --> bgzf[BGZF plus EOF]
+  bgzf --> read[BAM.stream]

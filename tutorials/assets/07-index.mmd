@@ -1,0 +1,5 @@
+flowchart LR
+  region[chr1:1-4] --> bins[reg2bins]
+  bins --> chunks[BAI chunks]
+  chunks --> seek[pread at virtual offset]
+  seek --> overlap[end_pos overlaps the interval]
