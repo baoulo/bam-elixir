@@ -69,7 +69,7 @@ defmodule BAM.MixProject do
     [
       licenses: ["MIT"],
       maintainers: ["Thanos Vassilakis"],
-      links: %{"GitHub" => "https://github.com/baoulo/bam"},
+      links: %{"GitHub" => "https://github.com/baoulo/bam-elixir"},
       files: ~w(lib mix.exs README.md CHANGELOG.md LICENSE)
     ]
   end
