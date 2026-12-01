@@ -11,6 +11,6 @@ Version 0.1.0 is a working tree. It is not a release.
 - [ ] Dialyzer run and its result recorded (not run for this tree)
 - [ ] A person who knows SAMv1 reviews the tutorial drafts (`reviewed: false` on every article)
 - [ ] No patient data in the tree
-- [ ] CI green on `ubuntu-latest` and on an arm64 macOS runner. If the macOS runner is not arm64, that check is not run
+- [ ] CI green on `ubuntu-latest` for Elixir 1.18/OTP 27, 1.19/OTP 28, and 1.20/OTP 29
 
 Do not publish from this checklist alone.

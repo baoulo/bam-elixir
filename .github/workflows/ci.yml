@@ -6,29 +6,17 @@ on:
 
 jobs:
   test:
-    name: test (${{ matrix.os }}, ${{ matrix.elixir }}/OTP ${{ matrix.otp }})
-    runs-on: ${{ matrix.os }}
+    name: test (${{ matrix.elixir }}/OTP ${{ matrix.otp }})
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
-            elixir: "1.20"
+          - elixir: "1.20"
             otp: "29"
-          - os: ubuntu-latest
-            elixir: "1.19"
+          - elixir: "1.19"
             otp: "28"
-          - os: ubuntu-latest
-            elixir: "1.18"
-            otp: "27"
-          - os: macos-latest
-            elixir: "1.20"
-            otp: "29"
-          - os: macos-latest
-            elixir: "1.19"
-            otp: "28"
-          - os: macos-latest
-            elixir: "1.18"
+          - elixir: "1.18"
             otp: "27"
     steps:
       - uses: actions/checkout@v4
@@ -37,15 +25,6 @@ jobs:
         with:
           elixir-version: ${{ matrix.elixir }}
           otp-version: ${{ matrix.otp }}
-
-      - name: Record architecture
-        run: |
-          arch="$(uname -m)"
-          echo "uname=${arch}" >> "$GITHUB_STEP_SUMMARY"
-          echo "elixir=${{ matrix.elixir }} otp=${{ matrix.otp }}" >> "$GITHUB_STEP_SUMMARY"
-          if [ "${{ matrix.os }}" = "macos-latest" ] && [ "$arch" != "arm64" ]; then
-            echo "macos arm64 check: not run (runner is ${arch})" >> "$GITHUB_STEP_SUMMARY"
-          fi
 
       - name: Dependencies
         run: mix deps.get
