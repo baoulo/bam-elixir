@@ -15,6 +15,8 @@ This is version 0.1.0 of a library that has been exercised by ExUnit and, on the
 
 ## What SAM and BAM are
 
+> BAM is a file format used to store DNA sequencing results, showing where each sequenced piece matches a reference genome.
+
 A sequencer emits reads: strings of bases and a confidence for each base. An aligner then places each read on a reference genome and records how it matched, including insertions, deletions, and clipped ends. That placement is an alignment.
 
 SAM is the text form of those alignments. A header names the reference sequences. Each following line is one aligned segment, with its name, flags, reference, position, mapping quality, CIGAR edit string, mate, sequence, base qualities, and optional tags. BAM is the same records in binary, compressed with BGZF so a program can seek to a genomic interval instead of reading the file from the start. Positions in SAM text are one-based. Positions in a BAM record are zero-based.
